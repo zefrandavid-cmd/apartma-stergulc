@@ -55,7 +55,7 @@ window.SITE = {
 
   /* --- ZASEDENOST IZ PREGLEDNICE ---
      Naslov objavljene Googlove preglednice v obliki CSV (Datoteka → Skupna raba → Objavi v spletu → CSV).
-     Stolpci: apartma (Lojz, Vera ali Oba – npr. za zimsko zaprtje), prihod, odhod. Datum kot 20.1.2027 ali 2027-01-20. Dan odhoda je prost.
+     Stolpci: apartma (Lojz ali Veliki, Vera ali Mali, Oba – npr. za zimsko zaprtje), prihod, odhod. Datum kot 20.1.2027 ali 2027-01-20. Dan odhoda je prost.
      Prazno = koledar uporablja samo termine, vpisane spodaj pri apartmajih (booked). */
   // Do kdaj koledar prikazuje termine: "leto" = do konca tekočega leta (1. 1. se samodejno odpre novo leto),
   // lahko pa vpišete točen datum, npr. "2028-12-31". Prazno = 18 mesecev naprej.
@@ -267,8 +267,8 @@ window.SITE = {
                 Dan odhoda je prost za prihod naslednjega gosta.            */
   apartments: [
     {
-      id: "lojz", alias: "grande",   // alias = staro ime; stare povezave in vpisi v preglednici še delujejo
-      name: { sl: "Apartma Lojz", en: "Apartment Lojz", de: "Apartment Lojz", it: "Appartamento Lojz" },
+      id: "veliki", alias: ["lojz", "grande"],   // alias = druga imena; veljajo v preglednici in v starih povezavah
+      name: { sl: "Apartma Veliki", en: "Large Apartment", de: "Großes Apartment", it: "Appartamento grande" },
       // priceFrom: cena na noč v EUR; null = prikaže se »Cena po povpraševanju«
       guests: 5, bedrooms: 2, size: 55, priceFrom: null, minNights: 3,
       images: ["images/grande/1.jpg", "images/grande/2.jpg", "images/grande/3.jpg", "images/grande/4.jpg", "images/grande/5.jpg"],
@@ -288,8 +288,8 @@ window.SITE = {
       booked: []
     },
     {
-      id: "vera", alias: "mali",
-      name: { sl: "Apartma Vera", en: "Apartment Vera", de: "Apartment Vera", it: "Appartamento Vera" },
+      id: "mali", alias: ["vera"],
+      name: { sl: "Apartma Mali", en: "Small Apartment", de: "Kleines Apartment", it: "Appartamento piccolo" },
       guests: 2, bedrooms: 1, size: 28, priceFrom: null, minNights: 3,
       images: ["images/mali/1.jpg", "images/mali/2.jpg"],
       amenities: ["wifi", "parking", "kitchen", "garden", "bedding"],
