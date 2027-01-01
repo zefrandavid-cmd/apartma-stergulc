@@ -70,6 +70,14 @@ window.SITE = {
         sl: "Najlepša lokacija v vsej Sloveniji! Čisto blizu Velikih korit Soče. Hiša je bila zelo prostorna, udobna in lepo vzdrževana, zagotovo bi jo obiskal znova!",
         de: "Die schönste Lage in ganz Slowenien! Ganz in der Nähe der Großen Soča-Tröge. Das Haus war sehr geräumig, gemütlich und gut gepflegt, ich würde auf jeden Fall wiederkommen!",
         it: "La posizione più bella di tutta la Slovenia! Vicinissima alle Grandi gole dell’Isonzo. La casa era molto spaziosa, confortevole e ben curata, ci tornerei sicuramente!"
+      } },
+    // izvirnik v poljščini: "Wspaniały dom z pięknym widokiem na góry!!! ..."
+    { name: "Dominika", date: "",
+      text: {
+        sl: "Čudovita hiša s prelepim razgledom na gore! Velik apartma, v katerem smo prenočevali, je čist, urejen in popolnoma opremljen, idealen za počitnice v Dolini Soče. Zelo prijazni in prisrčni gostitelji. Hvala in priporočamo!",
+        en: "A wonderful house with a beautiful view of the mountains! The large apartment we stayed in was clean, well kept and fully equipped, ideal for a holiday in the Soča Valley. Very kind, lovely hosts. Thank you, we recommend it!",
+        de: "Ein wunderbares Haus mit herrlichem Blick auf die Berge! Das große Apartment, in dem wir übernachtet haben, war sauber, gepflegt und voll ausgestattet, ideal für einen Urlaub im Soča-Tal. Sehr nette, herzliche Gastgeber. Vielen Dank, wir empfehlen es weiter!",
+        it: "Una casa splendida con una bellissima vista sulle montagne! Il grande appartamento in cui abbiamo soggiornato era pulito, curato e completamente attrezzato, ideale per una vacanza nella Valle dell’Isonzo. Padroni di casa gentilissimi e molto simpatici. Grazie, lo consigliamo!"
       } }
   ],
 
