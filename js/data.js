@@ -57,7 +57,7 @@ window.SITE = {
      Naslov objavljene Googlove preglednice v obliki CSV (Datoteka → Skupna raba → Objavi v spletu → CSV).
      Stolpci: apartma (Grande, Mali ali Oba – npr. za zimsko zaprtje), prihod, odhod. Datum kot 20.1.2027 ali 2027-01-20. Dan odhoda je prost.
      Prazno = koledar uporablja samo termine, vpisane spodaj pri apartmajih (booked). */
-  bookingsCsv: "",
+  bookingsCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSaWlsvMKDVPkLoWDT2TTVZNqHRM7jmGEtlac-j1pE1ZXkAnqVZE6fjrFeN5lNq4A/pub?gid=1958524970&single=true&output=csv",
 
   /* --- MNENJA GOSTOV ---
      Prikažejo se na prvi strani, ko je vpisano vsaj eno. Primer:
