@@ -56,7 +56,15 @@ window.SITE = {
   /* --- MNENJA GOSTOV ---
      Prikažejo se na prvi strani, ko je vpisano vsaj eno. Primer:
      { name: "Ana, Ljubljana", date: "avgust 2026", text: { sl: "...", en: "...", de: "...", it: "..." } }  */
-  reviews: [],
+  reviews: [
+    { name: "Hailey", date: "",
+      text: {
+        en: "Had a really amazing stay here! The apartment was clean, comfortable and had everything we needed, and the location is insanely beautiful. It’s a great spot for exploring the Soča Valley and all the amazing nature around it, while still being a really peaceful place to come back to. We really enjoyed our few days here and would definitely recommend it to anyone visiting the area!",
+        sl: "Bivanje tukaj je bilo res čudovito! Apartma je bil čist, udoben in imel je vse, kar smo potrebovali, lokacija pa je neverjetno lepa. Odlično izhodišče za raziskovanje Doline Soče in vse čudovite narave okoli nje, hkrati pa zelo miren kraj, kamor se rad vrneš. V teh nekaj dneh smo res uživali in ga zagotovo priporočamo vsem, ki obiščejo te kraje!",
+        de: "Wir hatten hier einen wirklich tollen Aufenthalt! Das Apartment war sauber, gemütlich und hatte alles, was wir brauchten, und die Lage ist unglaublich schön. Ein idealer Ausgangspunkt, um das Soča-Tal und die wunderbare Natur ringsum zu erkunden, und zugleich ein sehr ruhiger Ort, an den man gern zurückkehrt. Wir haben unsere paar Tage hier sehr genossen und empfehlen es jedem, der die Gegend besucht!",
+        it: "Un soggiorno davvero fantastico! L’appartamento era pulito, confortevole e aveva tutto ciò che ci serviva, e la posizione è incredibilmente bella. È un ottimo punto di partenza per esplorare la Valle dell’Isonzo e la splendida natura circostante, pur restando un posto molto tranquillo in cui tornare. Abbiamo apprezzato molto i nostri giorni qui e lo consigliamo sicuramente a chiunque visiti la zona!"
+      } }
+  ],
 
   /* --- RAZDALJE ---
      Cestne razdalje od hiše z avtom (približno). km = kilometri, min = minute vožnje. */
