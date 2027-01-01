@@ -57,7 +57,7 @@ window.SITE = {
      Vpišite celoten naslov profila. Prazno = povezava se ne prikaže. */
   social: {
     facebook: "",
-    instagram: ""
+    instagram: "https://www.instagram.com/apartma_stergulc/"
   },
 
   /* --- O GOSTITELJIH --- slika: images/gostitelji.jpg
