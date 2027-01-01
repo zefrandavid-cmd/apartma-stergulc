@@ -19,6 +19,10 @@ window.SITE = {
 
   // Velika slika na vrhu prve strani
   heroImage: "images/hero.jpg",
+  // Pokončna različica uvodne slike za telefone
+  heroImageMobile: "images/hero-mobile.jpg",
+  // Fotografije hiše in okolice pod uvodnim besedilom
+  gallery: ["images/hisa/1.jpg", "images/hisa/2.jpg", "images/hisa/3.jpg"],
   // Velika fotografija čez celo širino med razdelkoma Apartmaji in Aktivnosti (prazno = brez)
   bandImage: "images/razgled.jpg",
 

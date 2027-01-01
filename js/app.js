@@ -74,7 +74,10 @@
       : img("images/lokacija.jpg", t("location"), "map");
     $("main").innerHTML = `
       <section class="hero">
-        ${img(S.heroImage, S.name)}
+        <picture>
+          ${S.heroImageMobile ? `<source media="(max-width: 700px)" srcset="${S.heroImageMobile}">` : ""}
+          ${img(S.heroImage, S.name)}
+        </picture>
         <div class="wrap">
           <p class="label">${t("welcome")}</p>
           <h1>${esc(S.name)}</h1>
@@ -82,7 +85,10 @@
           <a class="btn light" href="#apartmaji">${t("heroCta")}</a>
         </div>
       </section>
-      <section><div class="wrap intro">${paras(S.about)}</div></section>
+      <section>
+        <div class="wrap intro">${paras(S.about)}</div>
+        ${(S.gallery || []).length ? `<div class="wrap photos">${S.gallery.map(src => img(src, S.name)).join("")}</div>` : ""}
+      </section>
       <section class="soft" id="apartmaji"><div class="wrap">
         <p class="label">${esc(S.name)}</p>
         <div class="slide-head">
