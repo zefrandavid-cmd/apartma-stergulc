@@ -192,3 +192,9 @@ form.inq .status.err { color: #b3261e; }
 .act img { margin-bottom: 6px; }
 .credit { display: block; font-size: .72rem; color: #8a9391; margin-bottom: 12px; }
 .credit a { color: inherit; }
+
+/* Uvodna slika na računalniku: čez celo višino zaslona, da je izrez manj povečan */
+@media (min-width: 701px) {
+  .hero { min-height: calc(100vh - 85px); max-height: 1200px; }
+  .hero img { object-position: 50% 50%; }
+}
