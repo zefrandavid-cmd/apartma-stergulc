@@ -131,10 +131,12 @@ window.SITE = {
   ],
 
   /* --- AKTIVNOSTI ---
-     Vsaka aktivnost ima naslov in kratek opis. Po želji dodajte sliko:
-     image: "images/aktivnosti/pohodnistvo.jpg"                          */
+     Vsaka aktivnost ima sliko, naslov in kratek opis.
+     credit = avtor in licenca fotografije (Wikimedia Commons); pri lastni sliki vrstico izbrišite. */
   activities: [
     {
+      image: "images/aktivnosti/pohodnistvo.jpg",
+      credit: { text: "NH53, CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Second_Triglav_Lake_(by_Ko%C4%8Da_pri_Triglavskij_jezerih_hut)_(5144204820).jpg" },
       title: { sl: "Pohodništvo in gorske ture", en: "Hiking and mountain tours", de: "Wandern und Bergtouren", it: "Escursioni e gite in montagna" },
       text: {
         sl: "Hiša je izhodišče za ture v Julijskih Alpah in Triglavskem narodnem parku – od lahkih sprehodov po dolini do zahtevnih vzponov na okoliške vrhove.",
@@ -144,6 +146,8 @@ window.SITE = {
       }
     },
     {
+      image: "images/aktivnosti/korita.jpg",
+      credit: { text: "MartinThoma, CC0", url: "https://commons.wikimedia.org/wiki/File:Soca-trail-27.jpg" },
       title: { sl: "Soška pot in korita Soče", en: "Soča Trail and the Soča gorges", de: "Soča-Weg und Soča-Tröge", it: "Sentiero dell'Isonzo e le gole" },
       text: {
         sl: "Ob smaragdni reki vodi urejena Soška pot z visečimi mostovi, tolmuni in Velikimi koriti Soče, ki so le kratek sprehod stran.",
@@ -153,6 +157,8 @@ window.SITE = {
       }
     },
     {
+      image: "images/aktivnosti/voda.jpg",
+      credit: { text: "ProgresiveSlo, CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Kayak-soca-third-gorge.jpg" },
       title: { sl: "Kajak, rafting in soteskanje", en: "Kayaking, rafting and canyoning", de: "Kajak, Rafting und Canyoning", it: "Kayak, rafting e canyoning" },
       text: {
         sl: "Soča je ena najlepših rek za vodne športe. V dolini delujejo ponudniki vodenih spustov za začetnike in izkušene.",
@@ -162,6 +168,8 @@ window.SITE = {
       }
     },
     {
+      image: "images/aktivnosti/kolesarjenje.jpg",
+      credit: { text: "Petar Milošević, CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Road_to_Vr%C5%A1i%C4%8D_pass.jpg" },
       title: { sl: "Kolesarjenje", en: "Cycling", de: "Radfahren", it: "Ciclismo" },
       text: {
         sl: "Dolina Soče in Trenta ponujata mirne ceste in gozdne poti, za zahtevnejše pa vzpon na prelaz Vršič.",
@@ -171,6 +179,8 @@ window.SITE = {
       }
     },
     {
+      image: "images/aktivnosti/ribolov.jpg",
+      credit: { text: "Ivanlaharnar, CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Fly-fishing-the-Soca-river-Slovenia.jpg" },
       title: { sl: "Ribolov", en: "Fishing", de: "Angeln", it: "Pesca" },
       text: {
         sl: "Soča je med muharji znana po kristalno čisti vodi in soški postrvi. Ribolovne dovolilnice se kupijo pri lokalni ribiški družini.",
@@ -180,6 +190,8 @@ window.SITE = {
       }
     },
     {
+      image: "images/aktivnosti/izleti.jpg",
+      credit: { text: "Brane Blokar, javna last", url: "https://commons.wikimedia.org/wiki/File:Soca_izvir_2917.jpg" },
       title: { sl: "Izleti v okolici", en: "Trips nearby", de: "Ausflüge in der Umgebung", it: "Gite nei dintorni" },
       text: {
         sl: "Bovec, dolina Trente, izvir Soče, slap Boka in gorska cesta čez Vršič so prijetni cilji za poldnevni ali celodnevni izlet.",

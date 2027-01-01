@@ -122,6 +122,7 @@
         <div class="slider">${(S.activities || []).map(x => `
           <article class="act">
             ${x.image ? img(x.image, L(x.title)) : ""}
+            ${x.credit ? `<small class="credit">Foto: <a href="${x.credit.url}" target="_blank" rel="noopener">${esc(x.credit.text)}</a></small>` : ""}
             <h3>${esc(L(x.title))}</h3>
             <p>${esc(L(x.text))}</p>
           </article>`).join("")}
