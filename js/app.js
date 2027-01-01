@@ -336,5 +336,26 @@
   document.addEventListener("submit", e => { if (e.target.id === "inq") { e.preventDefault(); submit(e.target); } });
 
   render();
+
+  // ---------- zasedenost iz preglednice (CSV: apartma, prihod, odhod) ----------
+  const toIso = v => {
+    v = String(v || "").trim().replace(/^"|"$/g, "");
+    let m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (m) return `${m[1]}-${pad(m[2])}-${pad(m[3])}`;
+    m = v.match(/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})$/) || v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    return m ? `${m[3]}-${pad(m[2])}-${pad(m[1])}` : "";
+  };
+  if (S.bookingsCsv) fetch(S.bookingsCsv, { cache: "no-store" }).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(txt => {
+    const sheet = {};
+    txt.split(/\r?\n/).forEach(line => {
+      const c = line.split(/[,;\t]/), key = (c[0] || "").trim().replace(/^"|"$/g, "").toLowerCase();
+      const from = toIso(c[1]), to = toIso(c[2]);
+      const apt = key && S.apartments.find(x => key.includes(x.id) || L(x.name).toLowerCase().includes(key));
+      if (apt && from && to && to > from) (sheet[apt.id] = sheet[apt.id] || []).push([from, to]);
+    });
+    S.apartments.forEach(x => { x.booked = (x.booked || []).concat(sheet[x.id] || []); });
+    if (page === "apartment" && document.getElementById("cal")) calendar();
+  }).catch(() => {});
+
   if (location.hash) { const target = document.querySelector(location.hash); if (target) target.scrollIntoView(); }
 })();

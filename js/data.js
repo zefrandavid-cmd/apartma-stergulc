@@ -53,6 +53,12 @@ window.SITE = {
     it: "Troverete questo idillio tra Bovec e Trenta, nel villaggio di Soča. La posizione tranquilla lungo il fiume è un'ottima base per escursioni e gite nella Valle dell'Isonzo."
   },
 
+  /* --- ZASEDENOST IZ PREGLEDNICE ---
+     Naslov objavljene Googlove preglednice v obliki CSV (Datoteka → Skupna raba → Objavi v spletu → CSV).
+     Stolpci: apartma (Grande ali Mali), prihod, odhod. Datum kot 20.1.2027 ali 2027-01-20. Dan odhoda je prost.
+     Prazno = koledar uporablja samo termine, vpisane spodaj pri apartmajih (booked). */
+  bookingsCsv: "",
+
   /* --- MNENJA GOSTOV ---
      Prikažejo se na prvi strani, ko je vpisano vsaj eno. Primer:
      { name: "Ana, Ljubljana", date: "avgust 2026", text: { sl: "...", en: "...", de: "...", it: "..." } }  */
