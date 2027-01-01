@@ -146,8 +146,17 @@
         ${img(S.hosts.image, t("hostsLead"))}
         <div><p class="label">${t("hosts")}</p><h2>${t("hostsLead")}</h2>${paras(S.hosts.text)}</div>
       </div></section>` : ""}
+      ${S.googleRating && S.googleRating.score ? `<section id="mnenja"><div class="wrap intro rating">
+        <p class="label">${t("reviews")}</p>
+        <h2>${t("reviewsLead")}</h2>
+        <p class="score"><b>${String(S.googleRating.score).replace(".", lang === "en" ? "." : ",")}</b><span class="stars" style="--p:${S.googleRating.score / 5 * 100}%" aria-hidden="true">★★★★★</span></p>
+        <p class="count">${S.googleRating.count} ${t("reviewsCount")}</p>
+        <a class="btn ghost" href="${S.googleRating.url}" target="_blank" rel="noopener">${t("reviewsCta")}</a>
+      </div></section>` : ""}
       <section class="soft" id="lokacija"><div class="wrap two">
-        <div><p class="label">${t("location")}</p><h2>${esc(S.address)}</h2>${paras(S.locationText)}</div>
+        <div><p class="label">${t("location")}</p><h2>${esc(S.address)}</h2>${paras(S.locationText)}
+          ${(S.distances || []).length ? `<h3 class="dist-h">${t("distances")}</h3><ul class="dist">${S.distances.map(d =>
+            `<li><span>${esc(L(d.name))}</span><span>${String(d.km).replace(".", lang === "en" ? "." : ",")} km · ${d.min} min</span></li>`).join("")}</ul>` : ""}</div>
         ${map}
       </div></section>
       <section id="vprasanja"><div class="wrap faq">

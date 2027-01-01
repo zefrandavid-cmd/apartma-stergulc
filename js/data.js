@@ -53,6 +53,24 @@ window.SITE = {
     it: "Troverete questo idillio tra Bovec e Trenta, nel villaggio di Soča. La posizione tranquilla lungo il fiume è un'ottima base per escursioni e gite nella Valle dell'Isonzo."
   },
 
+  /* --- OCENA NA GOOGLU ---
+     Ocena in število mnenj z Googlovega profila (stanje 1. 1. 2027); ob spremembi ju popravite ročno.
+     score: 0 = razdelek se ne prikaže. */
+  googleRating: { score: 4.9, count: 8, url: "https://www.google.com/maps?cid=17323190350554096894" },
+
+  /* --- RAZDALJE ---
+     Cestne razdalje od hiše z avtom (približno). km = kilometri, min = minute vožnje. */
+  distances: [
+    { km: 3.5, min: 6,  name: { sl: "Velika korita Soče", en: "Great Soča Gorge", de: "Große Soča-Tröge", it: "Grandi gole dell'Isonzo" } },
+    { km: 8,   min: 10, name: { sl: "Trenta – Dom Trenta (info središče TNP)", en: "Trenta – Triglav National Park centre", de: "Trenta – Infozentrum des Nationalparks", it: "Trenta – centro del Parco nazionale" } },
+    { km: 14,  min: 18, name: { sl: "Bovec", en: "Bovec", de: "Bovec", it: "Bovec (Plezzo)" } },
+    { km: 14,  min: 17, name: { sl: "Izvir Soče", en: "Source of the Soča", de: "Soča-Quelle", it: "Sorgente dell'Isonzo" } },
+    { km: 20,  min: 23, name: { sl: "Slap Boka", en: "Boka waterfall", de: "Boka-Wasserfall", it: "Cascata Boka" } },
+    { km: 21,  min: 30, name: { sl: "Prelaz Vršič", en: "Vršič Pass", de: "Vršič-Pass", it: "Passo Vršič" } },
+    { km: 33,  min: 45, name: { sl: "Kranjska Gora", en: "Kranjska Gora", de: "Kranjska Gora", it: "Kranjska Gora" } },
+    { km: 35,  min: 37, name: { sl: "Kobarid", en: "Kobarid", de: "Kobarid", it: "Kobarid (Caporetto)" } }
+  ],
+
   /* --- DRUŽBENA OMREŽJA ---
      Vpišite celoten naslov profila. Prazno = povezava se ne prikaže. */
   social: {

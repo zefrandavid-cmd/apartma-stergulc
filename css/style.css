@@ -229,3 +229,15 @@ li.social { display: flex; justify-content: center; margin-top: 8px; }
 .logo-txt { font-family: Quicksand, sans-serif; font-size: 1.22rem; font-weight: 500; line-height: 1.12; display: flex; flex-direction: column; }
 .logo-txt b { font-weight: 700; }
 @media (max-width: 700px) { .logo { gap: 8px; } .logo img, #footer .logo img { height: 40px; } .logo-txt { font-size: 1rem; } }
+
+/* Razdalje pri lokaciji */
+.dist-h { font-family: Quicksand, sans-serif; font-weight: 600; font-size: 1rem; margin: 26px 0 8px; }
+.dist { list-style: none; margin: 0; padding: 0; }
+.dist li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: .95rem; }
+.dist li span:last-child { white-space: nowrap; color: #5d6664; }
+
+/* Ocena na Googlu */
+.rating .score { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 6px 0 0; }
+.rating .score b { font-family: Quicksand, sans-serif; font-size: 3rem; font-weight: 600; line-height: 1; }
+.rating .stars { font-size: 1.9rem; letter-spacing: 3px; line-height: 1; background: linear-gradient(90deg, #f2b01e var(--p), #d9dedc var(--p)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rating .count { margin: 4px 0 20px; color: #5d6664; }
