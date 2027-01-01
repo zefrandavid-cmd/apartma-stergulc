@@ -55,7 +55,7 @@ window.SITE = {
 
   /* --- ZASEDENOST IZ PREGLEDNICE ---
      Naslov objavljene Googlove preglednice v obliki CSV (Datoteka → Skupna raba → Objavi v spletu → CSV).
-     Stolpci: apartma (Grande, Mali ali Oba – npr. za zimsko zaprtje), prihod, odhod. Datum kot 20.1.2027 ali 2027-01-20. Dan odhoda je prost.
+     Stolpci: apartma (Lojz, Vera ali Oba – npr. za zimsko zaprtje), prihod, odhod. Datum kot 20.1.2027 ali 2027-01-20. Dan odhoda je prost.
      Prazno = koledar uporablja samo termine, vpisane spodaj pri apartmajih (booked). */
   // Do kdaj koledar prikazuje termine: "leto" = do konca tekočega leta (1. 1. se samodejno odpre novo leto),
   // lahko pa vpišete točen datum, npr. "2028-12-31". Prazno = 18 mesecev naprej.
@@ -267,8 +267,8 @@ window.SITE = {
                 Dan odhoda je prost za prihod naslednjega gosta.            */
   apartments: [
     {
-      id: "grande",
-      name: { sl: "Apartma Grande", en: "Apartment Grande", de: "Apartment Grande", it: "Appartamento Grande" },
+      id: "lojz", alias: "grande",   // alias = staro ime; stare povezave in vpisi v preglednici še delujejo
+      name: { sl: "Apartma Lojz", en: "Apartment Lojz", de: "Apartment Lojz", it: "Appartamento Lojz" },
       // priceFrom: cena na noč v EUR; null = prikaže se »Cena po povpraševanju«
       guests: 5, bedrooms: 2, size: 55, priceFrom: null, minNights: 3,
       images: ["images/grande/1.jpg", "images/grande/2.jpg", "images/grande/3.jpg", "images/grande/4.jpg", "images/grande/5.jpg"],
@@ -288,8 +288,8 @@ window.SITE = {
       booked: []
     },
     {
-      id: "mali",
-      name: { sl: "Apartma Mali", en: "Apartment Mali", de: "Apartment Mali", it: "Appartamento Mali" },
+      id: "vera", alias: "mali",
+      name: { sl: "Apartma Vera", en: "Apartment Vera", de: "Apartment Vera", it: "Appartamento Vera" },
       guests: 2, bedrooms: 1, size: 28, priceFrom: null, minNights: 3,
       images: ["images/mali/1.jpg", "images/mali/2.jpg"],
       amenities: ["wifi", "parking", "kitchen", "garden", "bedding"],

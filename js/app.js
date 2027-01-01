@@ -55,7 +55,7 @@
   const fmt = s => new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", year: "numeric" }).format(parse(s));
   const today = iso(new Date());
 
-  const apt = S.apartments.find(a => a.id === qs.get("id"));
+  const apt = S.apartments.find(a => a.id === qs.get("id") || (a.alias && a.alias === qs.get("id")));
   let start = null, end = null, offset = 0, calMsg = "", shot = 0;
 
   // ---------- skupni deli ----------
@@ -359,7 +359,7 @@
       if (!key || !from || !to || to <= from) return;
       // "Oba", "Vsi" ali "Zaprto" velja za vse apartmaje (npr. zimsko zaprtje)
       const all = /^(oba|vsi|vse|zaprto|all)/.test(key);
-      S.apartments.filter(x => all || key.includes(x.id) || L(x.name).toLowerCase().includes(key))
+      S.apartments.filter(x => all || key.includes(x.id) || (x.alias && key.includes(x.alias)) || L(x.name).toLowerCase().includes(key))
         .forEach(x => (sheet[x.id] = sheet[x.id] || []).push([from, to]));
     });
     S.apartments.forEach(x => { x.booked = (x.booked || []).concat(sheet[x.id] || []); });
