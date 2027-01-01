@@ -159,10 +159,10 @@ window.SITE = {
     {
       q: { sl: "Kako poteka rezervacija in plačilo?", en: "How do booking and payment work?", de: "Wie funktionieren Buchung und Zahlung?", it: "Come funzionano prenotazione e pagamento?" },
       a: {
-        sl: "Pošljete nezavezujoče povpraševanje, mi vam termin potrdimo po e-pošti. Plačilo je mogoče samo z gotovino.",
-        en: "You send a non-binding inquiry and we confirm the dates by email. Payment is by cash only.",
-        de: "Sie senden eine unverbindliche Anfrage, wir bestätigen den Termin per E-Mail. Zahlung nur in bar.",
-        it: "Inviate una richiesta non vincolante e noi confermiamo le date via e-mail. Pagamento solo in contanti."
+        sl: "Pošljete nezavezujoče povpraševanje, mi vam termin potrdimo po e-pošti. Plačilo je možno v gotovini ali z bančnim nakazilom.",
+        en: "You send a non-binding inquiry and we confirm the dates by email. Payment is possible in cash or by bank transfer.",
+        de: "Sie senden eine unverbindliche Anfrage, wir bestätigen den Termin per E-Mail. Die Zahlung ist bar oder per Banküberweisung möglich.",
+        it: "Inviate una richiesta non vincolante e noi confermiamo le date via e-mail. Il pagamento è possibile in contanti o tramite bonifico bancario."
       }
     },
     {
