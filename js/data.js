@@ -63,6 +63,13 @@ window.SITE = {
         sl: "Bivanje tukaj je bilo res čudovito! Apartma je bil čist, udoben in imel je vse, kar smo potrebovali, lokacija pa je neverjetno lepa. Odlično izhodišče za raziskovanje Doline Soče in vse čudovite narave okoli nje, hkrati pa zelo miren kraj, kamor se rad vrneš. V teh nekaj dneh smo res uživali in ga zagotovo priporočamo vsem, ki obiščejo te kraje!",
         de: "Wir hatten hier einen wirklich tollen Aufenthalt! Das Apartment war sauber, gemütlich und hatte alles, was wir brauchten, und die Lage ist unglaublich schön. Ein idealer Ausgangspunkt, um das Soča-Tal und die wunderbare Natur ringsum zu erkunden, und zugleich ein sehr ruhiger Ort, an den man gern zurückkehrt. Wir haben unsere paar Tage hier sehr genossen und empfehlen es jedem, der die Gegend besucht!",
         it: "Un soggiorno davvero fantastico! L’appartamento era pulito, confortevole e aveva tutto ciò che ci serviva, e la posizione è incredibilmente bella. È un ottimo punto di partenza per esplorare la Valle dell’Isonzo e la splendida natura circostante, pur restando un posto molto tranquillo in cui tornare. Abbiamo apprezzato molto i nostri giorni qui e lo consigliamo sicuramente a chiunque visiti la zona!"
+      } },
+    { name: "Matthew", date: "",
+      text: {
+        en: "The most beautiful location in all of Slovenia! In very close proximity to the Great Soča Gorge. House was very spacious, comfortable and well taken care of, would definitely visit again!",
+        sl: "Najlepša lokacija v vsej Sloveniji! Čisto blizu Velikih korit Soče. Hiša je bila zelo prostorna, udobna in lepo vzdrževana, zagotovo bi jo obiskal znova!",
+        de: "Die schönste Lage in ganz Slowenien! Ganz in der Nähe der Großen Soča-Tröge. Das Haus war sehr geräumig, gemütlich und gut gepflegt, ich würde auf jeden Fall wiederkommen!",
+        it: "La posizione più bella di tutta la Slovenia! Vicinissima alle Grandi gole dell’Isonzo. La casa era molto spaziosa, confortevole e ben curata, ci tornerei sicuramente!"
       } }
   ],
 
