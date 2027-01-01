@@ -13,9 +13,15 @@ window.SITE = {
   // Iskalni niz za Google zemljevid (npr. "Borovška cesta 1, Kranjska Gora"). Prazno = brez zemljevida.
   mapQuery: "Soča 85, 5232 Soča, Slovenija",
 
-  // Če je prazno, obrazec odpre gostov e-poštni program z izpolnjenim sporočilom.
-  // Za pošiljanje neposredno s strani sem vpišite naslov storitve za obrazce (npr. Formspree).
-  formEndpoint: "",
+  // Neposredno pošiljanje obrazca prek storitve Web3Forms (web3forms.com).
+  // Sem vpišite ključ (access key), ki ga storitev pošlje na vaš e-naslov.
+  // Dokler je ključ prazen, obrazec odpre gostov e-poštni program z izpolnjenim sporočilom.
+  formEndpoint: "https://api.web3forms.com/submit",
+  formAccessKey: "",
+
+  // Gumba za klepet: številka brez presledkov. Prazno = gumb se ne prikaže.
+  whatsapp: "38631754481",     // brez znaka +
+  viber: "+38631754481",       // z znakom +
 
   // Velika slika na vrhu prve strani
   heroImage: "images/hero.jpg",

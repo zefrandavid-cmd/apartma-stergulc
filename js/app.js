@@ -26,6 +26,11 @@
   const facts = a => `${pl(a.guests, "guests")} · ${pl(a.bedrooms, "bedrooms")} · ${a.size} m²`;
   const price = a => a.priceFrom == null ? `<span class="price"><small>${t("onRequest")}</small></span>` : `<span class="price"><small>${t("from")}</small> ${a.priceFrom} € <small>${t("perNight")}</small></span>`;
   const $ = id => document.getElementById(id);
+  const waUrl = () => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(t("chatText"))}`;
+  const chat = () => [
+    S.whatsapp ? `<a class="btn ghost" href="${waUrl()}" target="_blank" rel="noopener">WhatsApp</a>` : "",
+    S.viber ? `<a class="btn ghost" href="viber://chat?number=${encodeURIComponent(S.viber)}">Viber</a>` : ""
+  ].join("");
   const social = () => Object.entries(S.social || {}).filter(([, u]) => u)
     .map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener">${k[0].toUpperCase() + k.slice(1)}</a>`).join(" · ");
 
@@ -64,7 +69,9 @@
       <img src="images/logo.png" alt="${esc(S.name)}">
       <span>${esc(S.address)} · <a href="mailto:${S.email}">${S.email}</a> · <a href="tel:${S.phone.replace(/\s/g, "")}">${S.phone}</a></span>
       ${social() ? `<span class="social">${t("follow")}: ${social()}</span>` : ""}
-      <span>© ${new Date().getFullYear()} ${esc(S.name)}. ${t("rights")}</span></div>`;
+      <span>© ${new Date().getFullYear()} ${esc(S.name)}. ${t("rights")}</span></div>
+      ${S.whatsapp ? `<a class="fab" href="${waUrl()}" target="_blank" rel="noopener" aria-label="WhatsApp – ${t("chat")}" title="WhatsApp – ${t("chat")}">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 3C6.9 3 2.8 6.7 2.8 11.3c0 2.5 1.2 4.700 3.200 6.200L5.200 21l3.900-1.900c.9.300 1.900.400 2.900.400 5.100 0 9.200-3.700 9.200-8.200S17.100 3 12 3z"/></svg></a>` : ""}`;
   }
 
   // ---------- prva stran ----------
@@ -148,6 +155,7 @@
           <li><a href="mailto:${S.email}">${S.email}</a></li>
           <li><a href="tel:${S.phone.replace(/\s/g, "")}">${S.phone}</a></li>
           <li>${esc(S.address)}</li>
+          ${chat() ? `<li class="chat-row">${chat()}</li>` : ""}
           ${social() ? `<li class="social">${social()}</li>` : ""}
         </ul>
       </div></section>`;
@@ -187,9 +195,11 @@
           <label>${t("phone")}<input name="phone" type="tel" autocomplete="tel"></label>
           <label>${t("guestsCount")}<select name="guests">${Array.from({ length: apt.guests }, (_, i) => `<option${i === 1 ? " selected" : ""}>${i + 1}</option>`).join("")}</select></label>
           <label>${t("message")}<textarea name="message" rows="3"></textarea></label>
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
           <button class="btn" type="submit">${t("send")}</button>
           <p class="status" id="status" role="status"></p>
-          <p class="note">${t("inquiryNote")}</p>
+          <p class="note">${t("inquiryNote")} ${t("privacy")}</p>
+          ${chat() ? `<p class="note chat-row">${t("chat")}: ${chat()}</p>` : ""}
         </form>
       </div></section>`;
     gallery();
@@ -248,10 +258,22 @@
     if (!start || !end) { st.classList.add("err"); st.textContent = t("needDates"); $("cal").scrollIntoView({ block: "center" }); return; }
     const f = Object.fromEntries(new FormData(form));
     const data = { apartma: L(apt.name), prihod: start, odhod: end, noci: nightsBetween(start, end), osebe: f.guests, ime: f.name, email: f.email, telefon: f.phone, sporocilo: f.message, jezik: lang };
-    if (S.formEndpoint) {
+    if (S.formEndpoint && S.formAccessKey) {
       try {
-        const r = await fetch(S.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
-        if (!r.ok) throw new Error(r.status);
+        const payload = {
+          access_key: S.formAccessKey, subject: `Povpraševanje – ${data.apartma} (${start} – ${end})`,
+          from_name: "Spletna stran " + S.name, replyto: data.email, botcheck: f._honey || "",
+          "Apartma": data.apartma, "Prihod": start, "Odhod": end, "Število noči": data.noci, "Število oseb": data.osebe,
+          "Ime in priimek": data.ime, email: data.email, "Telefon": data.telefon || "-", "Sporočilo": data.sporocilo || "-", "Jezik gosta": lang
+        };
+        const btn = form.querySelector("button[type=submit]");
+        btn.disabled = true;
+        let r, j = {};
+        try {
+          r = await fetch(S.formEndpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) });
+          j = await r.json().catch(() => ({}));
+        } finally { btn.disabled = false; }
+        if (!r.ok || j.success !== true) throw new Error(j.message || r.status);
         st.classList.add("ok"); st.textContent = t("sentOk"); form.reset();
       } catch (e) {
         st.classList.add("err"); st.innerHTML = `${t("sentErr")} <a href="mailto:${S.email}">${S.email}</a>.`;
