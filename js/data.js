@@ -270,7 +270,7 @@ window.SITE = {
       id: "grande",
       name: { sl: "Apartma Grande", en: "Apartment Grande", de: "Apartment Grande", it: "Appartamento Grande" },
       // priceFrom: cena na noč v EUR; null = prikaže se »Cena po povpraševanju«
-      guests: 5, bedrooms: 2, size: 55, priceFrom: null, minNights: 1,
+      guests: 5, bedrooms: 2, size: 55, priceFrom: null, minNights: 3,
       images: ["images/grande/1.jpg", "images/grande/2.jpg", "images/grande/3.jpg", "images/grande/4.jpg", "images/grande/5.jpg"],
       amenities: ["wifi", "parking", "kitchen", "garden", "tv", "ac", "bedding"],
       short: {
@@ -290,7 +290,7 @@ window.SITE = {
     {
       id: "mali",
       name: { sl: "Apartma Mali", en: "Apartment Mali", de: "Apartment Mali", it: "Appartamento Mali" },
-      guests: 2, bedrooms: 1, size: 28, priceFrom: null, minNights: 1,
+      guests: 2, bedrooms: 1, size: 28, priceFrom: null, minNights: 3,
       images: ["images/mali/1.jpg", "images/mali/2.jpg"],
       amenities: ["wifi", "parking", "kitchen", "garden", "bedding"],
       short: {
