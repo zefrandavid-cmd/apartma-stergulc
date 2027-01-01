@@ -31,6 +31,9 @@
     S.whatsapp ? `<a class="btn ghost" href="${waUrl()}" target="_blank" rel="noopener">WhatsApp</a>` : "",
     S.viber ? `<a class="btn ghost" href="viber://chat?number=${encodeURIComponent(S.viber)}">Viber</a>` : ""
   ].join("");
+  // Logotip: izvirna risba hiše + napis ob strani
+  const logo = () => { const [n1, ...n2] = S.name.split(" ");
+    return `<img src="images/logo-znak.png" alt=""><span class="logo-txt">${esc(n1)}<b>${esc(n2.join(" "))}</b></span>`; };
   const ICONS = {
     instagram: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>',
     facebook: '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.600c0-.9.300-1.500 1.600-1.500h1.500V4.400c-.3 0-1.200-.1-2.200-.1-2.200 0-3.700 1.300-3.700 3.800v2.400H8.100v3h2.600V21z"/></svg>'
@@ -57,7 +60,7 @@
   function chrome() {
     document.documentElement.lang = lang;
     $("header").innerHTML = `<div class="wrap bar">
-      <a class="logo" href="index.html?lang=${lang}"><img src="images/logo.png" alt="${esc(S.name)}"></a>
+      <a class="logo" href="index.html?lang=${lang}" aria-label="${esc(S.name)}">${logo()}</a>
       <nav>
         <a href="index.html?lang=${lang}#apartmaji">${t("apartments")}</a>
         <a href="index.html?lang=${lang}#aktivnosti">${t("activities")}</a>
@@ -71,7 +74,7 @@
       </details>
       <a class="btn book-btn" href="${page === "apartment" && apt ? "#rezervacija" : `index.html?lang=${lang}#apartmaji`}">${t("book")}</a></div>`;
     $("footer").innerHTML = `<div class="wrap">
-      <img src="images/logo.png" alt="${esc(S.name)}">
+      <span class="logo">${logo()}</span>
       <span>${esc(S.address)} · <a href="mailto:${S.email}">${S.email}</a> · <a href="tel:${S.phone.replace(/\s/g, "")}">${S.phone}</a></span>
       ${social() ? `<span class="social">${t("follow")}: ${social()}</span>` : ""}
       <span>© ${new Date().getFullYear()} ${esc(S.name)}. ${t("rights")}</span></div>
