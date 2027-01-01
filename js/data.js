@@ -268,7 +268,7 @@ window.SITE = {
   apartments: [
     {
       id: "veliki", alias: ["lojz", "grande"],   // alias = druga imena; veljajo v preglednici in v starih povezavah
-      name: { sl: "Apartma Veliki", en: "Large Apartment", de: "Großes Apartment", it: "Appartamento grande" },
+      name: { sl: "Veliki apartma", en: "Large Apartment", de: "Großes Apartment", it: "Appartamento grande" },
       // priceFrom: cena na noč v EUR; null = prikaže se »Cena po povpraševanju«
       guests: 5, bedrooms: 2, size: 55, priceFrom: null, minNights: 3,
       images: ["images/grande/1.jpg", "images/grande/2.jpg", "images/grande/3.jpg", "images/grande/4.jpg", "images/grande/5.jpg"],
@@ -289,7 +289,7 @@ window.SITE = {
     },
     {
       id: "mali", alias: ["vera"],
-      name: { sl: "Apartma Mali", en: "Small Apartment", de: "Kleines Apartment", it: "Appartamento piccolo" },
+      name: { sl: "Mali apartma", en: "Small Apartment", de: "Kleines Apartment", it: "Appartamento piccolo" },
       guests: 2, bedrooms: 1, size: 28, priceFrom: null, minNights: 3,
       images: ["images/mali/1.jpg", "images/mali/2.jpg"],
       amenities: ["wifi", "parking", "kitchen", "garden", "bedding"],
