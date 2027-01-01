@@ -350,8 +350,11 @@
     txt.split(/\r?\n/).forEach(line => {
       const c = line.split(/[,;\t]/), key = (c[0] || "").trim().replace(/^"|"$/g, "").toLowerCase();
       const from = toIso(c[1]), to = toIso(c[2]);
-      const apt = key && S.apartments.find(x => key.includes(x.id) || L(x.name).toLowerCase().includes(key));
-      if (apt && from && to && to > from) (sheet[apt.id] = sheet[apt.id] || []).push([from, to]);
+      if (!key || !from || !to || to <= from) return;
+      // "Oba", "Vsi" ali "Zaprto" velja za vse apartmaje (npr. zimsko zaprtje)
+      const all = /^(oba|vsi|vse|zaprto|all)/.test(key);
+      S.apartments.filter(x => all || key.includes(x.id) || L(x.name).toLowerCase().includes(key))
+        .forEach(x => (sheet[x.id] = sheet[x.id] || []).push([from, to]));
     });
     S.apartments.forEach(x => { x.booked = (x.booked || []).concat(sheet[x.id] || []); });
     if (page === "apartment" && document.getElementById("cal")) calendar();

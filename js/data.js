@@ -55,7 +55,7 @@ window.SITE = {
 
   /* --- ZASEDENOST IZ PREGLEDNICE ---
      Naslov objavljene Googlove preglednice v obliki CSV (Datoteka → Skupna raba → Objavi v spletu → CSV).
-     Stolpci: apartma (Grande ali Mali), prihod, odhod. Datum kot 20.1.2027 ali 2027-01-20. Dan odhoda je prost.
+     Stolpci: apartma (Grande, Mali ali Oba – npr. za zimsko zaprtje), prihod, odhod. Datum kot 20.1.2027 ali 2027-01-20. Dan odhoda je prost.
      Prazno = koledar uporablja samo termine, vpisane spodaj pri apartmajih (booked). */
   bookingsCsv: "",
 
