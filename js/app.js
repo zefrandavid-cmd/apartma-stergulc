@@ -241,21 +241,25 @@
     let cells = wd.map(w => `<span>${w}</span>`).join("") + "<i></i>".repeat(lead);
     for (let d = 1; d <= count; d++) {
       const s = iso(new Date(y, m, d));
-      const cls = s < today ? "past" : s === start || s === end ? "sel" : start && end && s > start && s < end ? "in" : nightBooked(apt, s) ? "booked" : "";
-      cells += `<button type="button" data-day="${s}" class="${cls}"${s < today ? " disabled" : ""}>${d}</button>`;
+      const off = s < today || (S.calendarUntil && s > S.calendarUntil);
+      const cls = off ? "past" : s === start || s === end ? "sel" : start && end && s > start && s < end ? "in" : nightBooked(apt, s) ? "booked" : "";
+      cells += `<button type="button" data-day="${s}" class="${cls}"${off ? " disabled" : ""}>${d}</button>`;
     }
     return `<div class="month"><h4>${new Intl.DateTimeFormat(lang, { month: "long", year: "numeric" }).format(first)}</h4><div class="days">${cells}</div></div>`;
   }
 
   function calendar() {
     const now = new Date(), a = new Date(now.getFullYear(), now.getMonth() + offset, 1), b = new Date(a.getFullYear(), a.getMonth() + 1, 1);
+    // zadnji prikazani mesec: do datuma calendarUntil, sicer 18 mesecev naprej
+    const lim = S.calendarUntil ? parse(S.calendarUntil) : null;
+    const maxOff = lim ? Math.max(0, (lim.getFullYear() - now.getFullYear()) * 12 + lim.getMonth() - now.getMonth() - 1) : 17;
     const sum = start
       ? `<strong>${t("arrival")}:</strong> ${fmt(start)}` + (end ? ` &nbsp;·&nbsp; <strong>${t("departure")}:</strong> ${fmt(end)} &nbsp;·&nbsp; ${pl(nightsBetween(start, end), "nights")}` : "")
       : t("pickHint");
     $("cal").innerHTML = `
       <div class="cal-head">
         <button type="button" data-nav="-1" aria-label="${t("prev")}"${offset <= 0 ? " disabled" : ""}>‹</button>
-        <button type="button" data-nav="1" aria-label="${t("next")}"${offset >= 17 ? " disabled" : ""}>›</button>
+        <button type="button" data-nav="1" aria-label="${t("next")}"${offset >= maxOff ? " disabled" : ""}>›</button>
       </div>
       <div class="months">${month(a.getFullYear(), a.getMonth())}${month(b.getFullYear(), b.getMonth())}</div>
       <ul class="legend"><li><i></i>${t("legFree")}</li><li class="b"><i></i>${t("legBooked")}</li><li class="s"><i></i>${t("legSel")}</li></ul>
