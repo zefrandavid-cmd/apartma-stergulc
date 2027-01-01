@@ -20,8 +20,8 @@ window.SITE = {
   formAccessKey: "",
 
   // Gumba za klepet: številka brez presledkov. Prazno = gumb se ne prikaže.
-  whatsapp: "38631754481",     // brez znaka +
-  viber: "+38631754481",       // z znakom +
+  whatsapp: "",     // npr. "38631754481" (brez znaka +)
+  viber: "",        // npr. "+38631754481" (z znakom +)
 
   // Velika slika na vrhu prve strani
   heroImage: "images/hero.jpg",
