@@ -148,8 +148,14 @@
       </div></section>` : ""}
       ${(S.reviews || []).length ? `<section id="mnenja"><div class="wrap">
         <p class="label">${t("reviews")}</p>
-        <h2>${t("reviewsLead")}</h2>
-        <div class="reviews">${S.reviews.map(r => `<figure class="review">
+        <div class="slide-head">
+          <h2>${t("reviewsLead")}</h2>
+          <div class="arrows">
+            <button type="button" data-slide="-1" aria-label="‹">‹</button>
+            <button type="button" data-slide="1" aria-label="›">›</button>
+          </div>
+        </div>
+        <div class="slider reviews">${S.reviews.map(r => `<figure class="review">
           <span class="stars" aria-hidden="true">★★★★★</span>
           <blockquote>${esc(L(r.text))}</blockquote>
           <figcaption><b>${esc(r.name)}</b>${r.date ? ` · ${esc(r.date)}` : ""}</figcaption></figure>`).join("")}</div>

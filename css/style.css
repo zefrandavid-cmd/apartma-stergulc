@@ -237,7 +237,7 @@ li.social { display: flex; justify-content: center; margin-top: 8px; }
 .dist li span:last-child { white-space: nowrap; color: #5d6664; }
 
 /* Mnenja gostov */
-.reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin-top: 28px; }
+.slider .review { flex: 0 0 min(86%, 480px); scroll-snap-align: start; }
 .review { margin: 0; padding: 24px; background: var(--soft); border-radius: 14px; }
 .review .stars { color: #f2b01e; letter-spacing: 2px; }
 .review blockquote { margin: 10px 0 14px; line-height: 1.6; }
