@@ -222,8 +222,8 @@ window.SITE = {
       id: "mali",
       name: { sl: "Apartma Mali", en: "Apartment Mali", de: "Apartment Mali", it: "Appartamento Mali" },
       guests: 2, bedrooms: 1, size: 28, priceFrom: null, minNights: 1,
-      images: ["images/mali/1.jpg"],
-      amenities: ["wifi", "parking", "kitchen", "garden"],
+      images: ["images/mali/1.jpg", "images/mali/2.jpg"],
+      amenities: ["wifi", "parking", "kitchen", "garden", "bedding"],
       short: {
         sl: "Manjši apartma z eno spalnico za 1 do 2 osebi.",
         en: "The smaller apartment with one bedroom for 1 to 2 guests.",

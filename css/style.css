@@ -81,7 +81,7 @@ section.soft { background: var(--soft); }
 
 /* Stran apartmaja */
 .back { display: inline-block; margin: 28px 0 14px; font: 500 .9rem var(--head); text-decoration: none; }
-.gallery .main { width: 100%; height: min(68vh, 620px); object-fit: contain; border-radius: 14px; background: var(--soft); }
+.gallery .main { width: 100%; height: auto; max-height: min(72vh, 640px); object-fit: contain; border-radius: 14px; background: var(--soft); }
 .thumbs { display: flex; gap: 10px; margin-top: 10px; overflow-x: auto; padding-bottom: 4px; }
 .thumbs button { padding: 0; border: 2px solid transparent; border-radius: 10px; background: none; cursor: pointer; flex: 0 0 auto; overflow: hidden; }
 .thumbs button[aria-current="true"] { border-color: var(--teal); }
