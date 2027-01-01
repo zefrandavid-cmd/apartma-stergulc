@@ -53,10 +53,10 @@ window.SITE = {
     it: "Troverete questo idillio tra Bovec e Trenta, nel villaggio di Soča. La posizione tranquilla lungo il fiume è un'ottima base per escursioni e gite nella Valle dell'Isonzo."
   },
 
-  /* --- OCENA NA GOOGLU ---
-     Ocena in število mnenj z Googlovega profila (stanje 1. 1. 2027); ob spremembi ju popravite ročno.
-     score: 0 = razdelek se ne prikaže. */
-  googleRating: { score: 4.9, count: 8, url: "https://www.google.com/maps?cid=17323190350554096894" },
+  /* --- MNENJA GOSTOV ---
+     Prikažejo se na prvi strani, ko je vpisano vsaj eno. Primer:
+     { name: "Ana, Ljubljana", date: "avgust 2026", text: { sl: "...", en: "...", de: "...", it: "..." } }  */
+  reviews: [],
 
   /* --- RAZDALJE ---
      Cestne razdalje od hiše z avtom (približno). km = kilometri, min = minute vožnje. */
