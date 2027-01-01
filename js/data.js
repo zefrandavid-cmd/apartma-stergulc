@@ -19,8 +19,8 @@ window.SITE = {
 
   // Velika slika na vrhu prve strani
   heroImage: "images/hero.jpg",
-  // Pokončna različica uvodne slike za telefone
-  heroImageMobile: "images/hero-mobile.jpg",
+  // Po želji posebna pokončna slika za telefone; prazno = ista slika kot na računalniku
+  heroImageMobile: "",
   // Fotografije hiše in okolice pod uvodnim besedilom
   gallery: ["images/hisa/1.jpg", "images/hisa/2.jpg"],
   // Velika fotografija čez celo širino med razdelkoma Apartmaji in Aktivnosti (prazno = brez)
