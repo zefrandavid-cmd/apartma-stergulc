@@ -48,6 +48,8 @@
   const parse = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
   const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return iso(d); };
   const nightsBetween = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+  // "leto" = do konca tekočega koledarskega leta (1. 1. se samodejno odpre novo leto)
+  const calUntil = S.calendarUntil === "leto" ? `${new Date().getFullYear()}-12-31` : (S.calendarUntil || "");
   const nightBooked = (a, s) => a.booked.some(([x, y]) => s >= x && s < y);
   const rangeFree = (a, s, e) => { for (let d = s; d < e; d = addDays(d, 1)) if (nightBooked(a, d)) return false; return true; };
   const fmt = s => new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", year: "numeric" }).format(parse(s));
@@ -241,7 +243,7 @@
     let cells = wd.map(w => `<span>${w}</span>`).join("") + "<i></i>".repeat(lead);
     for (let d = 1; d <= count; d++) {
       const s = iso(new Date(y, m, d));
-      const off = s < today || (S.calendarUntil && s > S.calendarUntil);
+      const off = s < today || (calUntil && s > calUntil);
       const cls = off ? "past" : s === start || s === end ? "sel" : start && end && s > start && s < end ? "in" : nightBooked(apt, s) ? "booked" : "";
       cells += `<button type="button" data-day="${s}" class="${cls}"${off ? " disabled" : ""}>${d}</button>`;
     }
@@ -251,7 +253,7 @@
   function calendar() {
     const now = new Date(), a = new Date(now.getFullYear(), now.getMonth() + offset, 1), b = new Date(a.getFullYear(), a.getMonth() + 1, 1);
     // zadnji prikazani mesec: do datuma calendarUntil, sicer 18 mesecev naprej
-    const lim = S.calendarUntil ? parse(S.calendarUntil) : null;
+    const lim = calUntil ? parse(calUntil) : null;
     const maxOff = lim ? Math.max(0, (lim.getFullYear() - now.getFullYear()) * 12 + lim.getMonth() - now.getMonth() - 1) : 17;
     const sum = start
       ? `<strong>${t("arrival")}:</strong> ${fmt(start)}` + (end ? ` &nbsp;·&nbsp; <strong>${t("departure")}:</strong> ${fmt(end)} &nbsp;·&nbsp; ${pl(nightsBetween(start, end), "nights")}` : "")
