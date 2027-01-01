@@ -31,8 +31,13 @@
     S.whatsapp ? `<a class="btn ghost" href="${waUrl()}" target="_blank" rel="noopener">WhatsApp</a>` : "",
     S.viber ? `<a class="btn ghost" href="viber://chat?number=${encodeURIComponent(S.viber)}">Viber</a>` : ""
   ].join("");
+  const ICONS = {
+    instagram: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>',
+    facebook: '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.600c0-.9.300-1.500 1.600-1.500h1.500V4.400c-.3 0-1.200-.1-2.200-.1-2.200 0-3.700 1.300-3.700 3.800v2.400H8.100v3h2.600V21z"/></svg>'
+  };
   const social = () => Object.entries(S.social || {}).filter(([, u]) => u)
-    .map(([k, u]) => `<a href="${u}" target="_blank" rel="noopener">${k[0].toUpperCase() + k.slice(1)}</a>`).join(" · ");
+    .map(([k, u]) => { const n = k[0].toUpperCase() + k.slice(1);
+      return `<a class="ico" href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}">${ICONS[k] || n}</a>`; }).join("");
 
   // ---------- datumi ----------
   const pad = n => String(n).padStart(2, "0");

@@ -17,7 +17,7 @@ window.SITE = {
   // Sem vpišite ključ (access key), ki ga storitev pošlje na vaš e-naslov.
   // Dokler je ključ prazen, obrazec odpre gostov e-poštni program z izpolnjenim sporočilom.
   formEndpoint: "https://api.web3forms.com/submit",
-  formAccessKey: "",
+  formAccessKey: "1b4bedeb-0e5d-42ad-8012-7f866836ca70",
 
   // Gumba za klepet: številka brez presledkov. Prazno = gumb se ne prikaže.
   whatsapp: "",     // npr. "38631754481" (brez znaka +)

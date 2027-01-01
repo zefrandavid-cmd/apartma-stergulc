@@ -216,3 +216,9 @@ form.inq .chat-row { justify-content: flex-start; }
 .fab { position: fixed; right: 18px; bottom: 18px; z-index: 30; width: 56px; height: 56px; border-radius: 50%; background: #1fa855; color: #fff; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(0,0,0,.25); transition: transform .15s; }
 .fab:hover { transform: scale(1.07); }
 .btn:disabled { opacity: .6; cursor: default; }
+
+/* Družbena omrežja: samo ikona */
+.social { display: inline-flex; align-items: center; gap: 8px; }
+li.social { display: flex; justify-content: center; margin-top: 8px; }
+.social a.ico { display: inline-grid; place-items: center; color: var(--teal-dark); line-height: 0; }
+.social a.ico:hover { color: var(--teal); }
